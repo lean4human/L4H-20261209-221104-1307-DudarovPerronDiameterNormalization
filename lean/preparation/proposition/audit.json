@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The limit leaves f(0) free subject to the singleton inequality and leaves each other finite argument under its corresponding graph obligations.",
+      "clause": "uniform_correction",
+      "conclusion": "One candidate correction must both converge to zero and satisfy the lower bound across the entire graph domain.",
+      "definitions": "The natural argument is graph diameter and the function takes real values. Tendsto atTop (𝓝 0) expresses its limit at infinity.",
+      "dependencies": "Mathlib provides the natural atTop filter, the real neighborhood filter, and Tendsto. This quantifier needs no upstream result.",
+      "hypotheses": "The convergence condition is the only separate restriction on the function. The source places no sign or monotonicity condition on f.",
+      "nonvacuity": "The zero function witnesses consistency of the convergence predicate alone. The uniform bound is a separate substantive requirement.",
+      "quantifiers": "One existential quantifier chooses the same function before any graph or Perron pair is quantified.",
+      "scope_and_credit": "The outer existential formalizes the diameter-only correction in the authors’ unnumbered Problem on p. 6 and the archived reading of that display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The connected graph domain includes a singleton. A connected graph with at least two vertices has positive diameter.",
+      "clause": "graph_scope",
+      "conclusion": "The inequality must hold for each graph and all admissible Perron pairs on that graph, with the same function f.",
+      "definitions": "Fintype supplies the finite vertex set and its cardinality, SimpleGraph is undirected and loopless, and G.diam is the graph diameter.",
+      "dependencies": "Graph connectedness, distance and diameter are Mathlib definitions. Fintype.card reads the number of original graph vertices.",
+      "hypotheses": "The graph is connected as specified in §1. DecidableEq supplies vertex equality for the finite matrix and sums.",
+      "nonvacuity": "The domain contains path graphs of arbitrary positive diameter, with admissible unit Perron vectors for their distance matrices.",
+      "quantifiers": "The universal quantifier ranges over finite vertex types and simple graphs. Connectedness then restricts the graphs under consideration.",
+      "scope_and_credit": "The finite connected simple graph convention is given on p. 1 and carried into the graph-specific Problem on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries are zero, including the sole entry at order one. With two or more vertices, all off-diagonal entries are positive.",
+      "clause": "distance_matrix",
+      "conclusion": "This real distance matrix is used for both the eigenvector equation and the spectral-radius condition.",
+      "definitions": "The real entry at i,j is the natural shortest-path distance G.dist i j cast to ℝ, matching the introductory definition.",
+      "dependencies": "The construction uses Mathlib SimpleGraph.dist, Matrix, and the natural-to-real cast. Complexification is applied only for spectral radius.",
+      "hypotheses": "Connectedness guarantees finite path lengths between vertices. The definition uses the graph’s native adjacency for computing distances.",
+      "nonvacuity": "A two-vertex connected simple graph gives off-diagonal entries equal to one, with no extra graph structure required.",
+      "quantifiers": "The matrix is defined for the given graph on all ordered pairs of the same vertex set used for the vector.",
+      "scope_and_credit": "This clause corresponds to the graph matrix in §1 and to the shortest-path specialization of the metric-space definition in §2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has r=0 and v=1. For larger connected graphs the distance matrix has positive off-diagonal entries.",
+      "clause": "unit_perron_pair",
+      "conclusion": "The bound is evaluated on the nonnegative unit eigenvector at the top eigenvalue used in the paper.",
+      "definitions": "The predicate requires a nonnegative spectral-radius eigenvalue, nonnegative coordinates, the Euclidean unit norm, and the matrix eigenvector equation.",
+      "dependencies": "Mathlib supplies matrix-vector multiplication and spectralRadius over ℂ. The real eigenvalue is compared using ENNReal.ofReal and nonnegativity.",
+      "hypotheses": "The sum of squares is one, which forces a nonzero vector. The complexified spectral-radius equality identifies the eigenvalue r.",
+      "nonvacuity": "Perron–Frobenius gives a positive eigenvector for each connected graph of order at least two, which can be normalized. The singleton also supplies a pair.",
+      "quantifiers": "For each connected graph the bound applies to every pair (r,v) satisfying the Perron predicate, with v indexed by its vertices.",
+      "scope_and_credit": "The sign and L² norm come from the opening paragraph of §2.3, and the Problem explicitly asks for the top eigenvector with unit L² norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton produces mean one. Graphs of growing order and positive diameter are also within the scope of the displayed inequality.",
+      "clause": "printed_bound",
+      "conclusion": "The Lean expression puts the lower bound on the left of ≤, which is the same direction as the README mean on the left of ≥.",
+      "definitions": "The inner product with the all-ones vector is the sum of all coordinates. Division by the number of vertices gives the printed mean.",
+      "dependencies": "The target uses the finite sum, Fintype.card, graph diameter, and Real.sqrt. Deriving the printed refutation from Theorem 10 supports the literature credit.",
+      "hypotheses": "The order is at least one in the connected graph domain. The square root of two in the right-hand denominator is strictly positive.",
+      "nonvacuity": "The mean is defined for every graph in the quantified domain. Theorem 10 gives a concrete comet family on which the printed bound fails.",
+      "quantifiers": "The inequality is inside the graph and Perron-pair quantifiers and evaluates the same correction f at each graph’s natural diameter.",
+      "scope_and_credit": "The p. 6 display divides by n. The paper authors’ Definition 9 and Theorem 10 imply a negative answer, and TrureTuring supplies the formal path refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diameter zero is included and makes a finite constraint on f(0). The limit at infinity depends only on the eventual values.",
+      "clause": "singleton",
+      "conclusion": "The resulting one-vertex obligation is (1 + f(0))/√2 ≤ 1, as obtained by evaluating the frozen inequality.",
+      "definitions": "For the connected one-vertex simple graph, the diameter and distance matrix are zero and the nonnegative Euclidean unit vector equals one.",
+      "dependencies": "Mathlib supplies the distance and diameter of a singleton and the finite real vector operations in the predicate.",
+      "hypotheses": "The predicate admits spectral radius zero. The connected graph and unit-vector requirements exclude empty-vertex contributions.",
+      "nonvacuity": "The pair r=0 and v=1 satisfies all eigenpair conditions at order one, so evaluating the bound there is substantive.",
+      "quantifiers": "The same graph and Perron-pair quantifiers extend to order one and require the same function value f(0) there.",
+      "scope_and_credit": "The paper uses finite connected simple graphs and explicitly mentions the singleton with D=(0) in §1, p. 2. The archive treats diameter zero separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "862877c1e8cd4cdeb124f1298ec96b6d20c8d9944eda468f5f34c286560128fc",
+  "repository": "lean4human/L4H-20261209-221104-1307-DudarovPerronDiameterNormalization",
+  "reviewer_operation": "site-review-X5gTDJ-7DSOh0e_30tuSnCXjCzqLFfET6Rjo1dzUtIw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The cross-check covers the complete p. 6 Problem, the §1 graph and matrix definition, and the §2.3 sign and unit-norm convention. The target quantifies one real-valued correction on natural diameters, requires its limit to be zero, and preserves the order, diameter, graph domain, Perron eigenpair, singleton boundary case, and lower bound for the coordinate mean with denominator n. The separate p. 4 random-graph singularity question is outside the p. 6 Problem. Definition 9 and Theorem 10 support the written-result registration by providing a family whose coordinate mean tends to zero while its diameter grows without bound.",
+  "source_digest": "c58a0710ebb46de926a2d3719641815fe481af42afac01b15f0e9b786a5a7780",
+  "target_id": "proposition"
+}

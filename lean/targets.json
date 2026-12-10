@@ -24,6 +24,30 @@
           "value": "本题考察欧几里得单位距离矩阵 Perron 特征向量的坐标均值，是否存在一个只依赖图直径的统一下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton has zero diameter, zero spectral radius, vector entry one, and coordinate mean one. The unit-norm condition has no witness on the empty vertex type.",
+        "correspondence": {
+          "conclusion": "A single real function on natural diameters tends to zero and gives the lower bound (1+f(d))/√2 for the mean of the Perron coordinates on each admissible graph.",
+          "correspondence": "G.dist supplies matrix entries, Fintype.card supplies n, G.diam supplies d, and Tendsto f atTop (𝓝 0) preserves the limit. The Lean ≤ relation reads the displayed ≥ relation with sides exchanged.",
+          "definitions": "The real shortest-path matrix of a graph on V has entry dist_G(i,j). The order is |V| and the Perron eigenvalue is the spectral radius of this nonnegative matrix.",
+          "hypotheses": "The graph is finite, connected and simple. The vector is coordinatewise nonnegative with squared Euclidean norm one and satisfies the eigenvector equation at the spectral radius.",
+          "reviewer": "site-review-X5gTDJ-7DSOh0e_30tuSnCXjCzqLFfET6Rjo1dzUtIw",
+          "scope": "The target covers the full p. 6 display and its conventions on pp. 1 and 5. The separate singularity rate question is at §2.2, p. 4, and the square-root estimate is separately discussed in the TrureTuring archive.",
+          "source_statement": "arXiv:2307.04740v1, §2.3, p. 6, the unnumbered Problem with displayed coordinate mean ⟨v,1⟩/n and vanishing diameter correction."
+        },
+        "dependencies": "Target.lean imports Mathlib for shortest-path distances, diameter, matrices, spectral radius, and limits. The separately prepared disproof cites the pinned TrureTuring refutation.",
+        "domains": "V is a finite vertex type with decidable equality, G is a connected simple graph on V, diameters are natural numbers, and r and the vector coordinates are real.",
+        "evidence": {
+          "audit_sha256": "fe29ed26b22bcc147ef5aa10cb32359f00f192bc8433b5a1d99185b19f569d68",
+          "owner_pull_request": 1,
+          "proposal_sha256": "862877c1e8cd4cdeb124f1298ec96b6d20c8d9944eda468f5f34c286560128fc"
+        },
+        "nonvacuity": "The Perron pair exists for connected finite graphs, with the singleton handled directly and positive eigenvectors for larger connected graphs. Paths provide examples with unbounded diameters.",
+        "preparer": "site-publication-1afa59099eb12385ddf986837788d0a154563218",
+        "reviewer": "site-review-X5gTDJ-7DSOh0e_30tuSnCXjCzqLFfET6Rjo1dzUtIw",
+        "source_sha256": "c58a0710ebb46de926a2d3719641815fe481af42afac01b15f0e9b786a5a7780",
+        "target_digest": "e5bda2df877c69ead65ac6f785bc82faf9a26d5b6705c805fe1d4121a180a308"
+      },
       "source": {
         "authors": [
           "William Dudarov",
@@ -41,7 +65,7 @@
         "revision": "1afa59099eb12385ddf986837788d0a154563218",
         "sha256": "c58a0710ebb46de926a2d3719641815fe481af42afac01b15f0e9b786a5a7780"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e5bda2df877c69ead65ac6f785bc82faf9a26d5b6705c805fe1d4121a180a308"
     }
   }
